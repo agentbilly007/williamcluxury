@@ -54,6 +54,28 @@
     <div class="container hood-grid">
       <div class="hood-main">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/neighborhoods">Neighborhoods</a> › <span>Newer Homes for Sale in North Las Vegas (Built 2020 or Later)</span></nav>
+        
+        <!-- top-form --><h2 id="list">Get the list of newer homes in North Las Vegas</h2>
+        <p>Tell me your price range and I'll email you the newer homes for sale in North Las Vegas that fit.</p>
+        <form class="mr-form" data-list="North Las Vegas">
+          <input type="hidden" name="lead_source" value="home_list_request" />
+          <input type="hidden" name="form_type" value="Home List Request" />
+          <input type="hidden" name="list_wanted" value="newer homes in North Las Vegas" />
+          <input type="hidden" name="signup_page" value="/newer-homes-north-las-vegas" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+          <div class="form-row">
+            <div class="form-group"><label for="lr-name">Name</label><input type="text" id="lr-name" name="name" autocomplete="name" required /></div>
+            <div class="form-group"><label for="lr-email">Email</label><input type="email" id="lr-email" name="email" autocomplete="email" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="lr-phone">Phone (optional)</label><input type="tel" id="lr-phone" name="phone" autocomplete="tel" /></div>
+            <div class="form-group"><label for="lr-price">Price range</label><select id="lr-price" name="price_range"><option>Under $400,000</option><option selected>$400,000 to $500,000</option><option>$500,000 to $650,000</option><option>$650,000 and up</option><option>Not sure yet</option></select></div>
+          </div>
+          <label class="mr-check"><input type="checkbox" name="consent" value="yes" required /> <span>Email me the list. William may follow up by email, or by phone if I gave a number.</span></label>
+          <button type="submit" class="btn btn-primary">Send me the list</button>
+          <p class="form-note">William Crawford, REALTOR® · Huntington &amp; Ellis. <a href="/privacy">Privacy policy</a>.</p>
+          <p class="mr-done" hidden>Thanks. I'll email you the list.</p>
+        </form><!-- /top-form -->
         <h2>What's for sale today</h2>
         <p>On November 10, 2026, 196 single-family homes built in 2020 or later were for sale in North Las Vegas, from $349,998 to $1,100,000. The median asking price was $469,945. That's 24% of all 815 single-family homes for sale in North Las Vegas.</p>
         <p>The median home in this group has 4 bedrooms and 2,119 square feet, and 4% have a private pool.</p>
@@ -105,5 +127,6 @@
       q.addEventListener('click', function () { q.parentElement.classList.toggle('open'); });
     });
   </script>
+  <script src="list-request.js" defer></script>
 </body>
 </html>
