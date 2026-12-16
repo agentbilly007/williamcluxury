@@ -54,6 +54,28 @@
     <div class="container hood-grid">
       <div class="hood-main">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/neighborhoods">Neighborhoods</a> › <span>Single-Story Homes for Sale in Henderson</span></nav>
+        <!-- top-form --><h2 id="list">Get new single-story homes in Henderson by text each week</h2>
+        <p>Tell me your price range and I'll text you the new single-story homes for sale in Henderson once a week. No spam, and you can stop any time.</p>
+        <form class="mr-form" data-list="Henderson (weekly text)">
+          <input type="hidden" name="lead_source" value="weekly_alert_request" />
+          <input type="hidden" name="form_type" value="Weekly Text Alert Request" />
+          <input type="hidden" name="list_wanted" value="new single-story homes in Henderson, by text each week" />
+          <input type="hidden" name="signup_page" value="/single-story-henderson" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+          <div class="form-row">
+            <div class="form-group"><label for="lr-name">Name</label><input type="text" id="lr-name" name="name" autocomplete="name" required /></div>
+            <div class="form-group"><label for="lr-phone">Mobile phone</label><input type="tel" id="lr-phone" name="phone" autocomplete="tel" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="lr-email">Email <span class="label-optional">(optional)</span></label><input type="email" id="lr-email" name="email" autocomplete="email" /></div>
+            <div class="form-group"><label for="lr-price">Price range</label><select id="lr-price" name="price_range"><option>Under $400,000</option><option selected>$400,000 to $500,000</option><option>$500,000 to $650,000</option><option>$650,000 and up</option><option>Not sure yet</option></select></div>
+          </div>
+          <div class="form-group"><label for="lr-found">How did you find me? <span class="label-optional">(optional)</span></label><select id="lr-found" name="found_via"><option value="">Select one</option><option>Google</option><option value="ChatGPT or another AI assistant">ChatGPT or other AI</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option value="Zillow/Realtor.com/Homes.com">Zillow, Realtor.com, Homes</option><option>Referral</option><option>Other</option></select></div>
+          <label class="mr-check"><input type="checkbox" name="consent" value="yes" required /> <span>Yes, text me new homes each week. William Crawford may text or call this number about homes. Message and data rates may apply. Reply STOP to stop.</span></label>
+          <button type="submit" class="btn btn-primary">Text me new homes</button>
+          <p class="form-note">William Crawford, REALTOR&reg; &middot; Huntington &amp; Ellis. <a href="/privacy">Privacy policy</a>.</p>
+          <p class="mr-done" hidden>Thanks. Watch for my first text.</p>
+        </form><!-- /top-form -->
         <h2>What's for sale today</h2>
         <p>On November 10, 2026, 865 single-family homes on one level were for sale in Henderson, from $254,000 to $29,900,000. The median asking price was $574,900. That's 49% of all 1763 single-family homes for sale in Henderson.</p>
         <p>The median home in this group has 3 bedrooms and 1,960 square feet, and 25% have a private pool.</p>
@@ -108,5 +130,6 @@
       q.addEventListener('click', function () { q.parentElement.classList.toggle('open'); });
     });
   </script>
+  <script src="list-request.js" defer></script>
 </body>
 </html>
