@@ -1,0 +1,34 @@
+# 12/21/2026 recovery (William OK via Chief): after ANY push (Get Found, Builder, sold_update, listing watcher...),
+# re-apply the noindex list, the merge redirects and the sitemap rules, and commit the fix back if anything drifted.
+name: enforce-seo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: enforce-seo
+  cancel-in-progress: false
+jobs:
+  enforce:
+    if: "!contains(github.event.head_commit.message, '[enforce-seo]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Enforce noindex / merges / sitemap
+        run: python3 .github/scripts/enforce_seo.py
+      - name: Commit fixes if any
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "enforce-seo bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add -A
+            git commit -m "[enforce-seo] re-apply noindex/merge/sitemap rules after push"
+            git push
+          else
+            echo "nothing to fix"
+          fi
